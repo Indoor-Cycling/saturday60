@@ -111,6 +111,8 @@
   .slots input[type=text],.slots select{width:100%;border:none;background:transparent;font-family:var(--sans);font-size:11.5px;color:var(--ink);padding:3px 2px;outline:none;}
   .slots textarea{width:100%;border:none;background:transparent;font-family:var(--sans);font-size:11.5px;color:var(--ink);padding:3px 2px;outline:none;resize:none;overflow:hidden;line-height:1.35;display:block;min-height:19px;}
   .slots textarea.drops{font-family:var(--mono);font-size:11px;}
+  /* s60-v87: the song's summary for the workbook's Class Summary Print */
+  .slots textarea.sumtxt{font-style:italic;font-size:10.5px;color:var(--muted);border-top:1px dashed var(--line);margin-top:3px;}
   .slots textarea:focus{background:#eef4fb;border-radius:4px;}
   .slots textarea::placeholder{color:#a6adb8;font-style:italic;}
   /* section library */
@@ -839,7 +841,7 @@
      touched, and once a cell is yours it stays yours. Each stock wording maps
      to the FTP / max HR it was written for. */
   var TGT_FTP0=200, TGT_HR0=180;
-  // Template wording on sheets made before s60-v85, written for FTP 158 W and Max HR 164.
+  // Template wording on sheets made before s60-v85, written for the earlier starting rider numbers.
   // Still recognised, so Refresh targets keeps working on those sheets.
   var LEGACY_PW=["Z1→Z2 · 80–118 W", "Z2→Z3 · 88–142 W", "Z3→Z4 · 120–166 W", "Z2→Z4 · 88–166 W", "Z3→Z5 · 120–190 W", "Z4→Z5 · 144–190 W", "Z2→Z5 · 88–190 W", "Z1–Z2 · < 100 W", "Z1 · < 87 W"];
   var LEGACY_HR=["< 115", "100–125", "115–135", "110–145", "115–145", "120–150", "120–145", "125–148", "135–155", "to 150", "to 155", "peak", "125–145", "140–155", "falling", "< 110"];
@@ -1300,7 +1302,14 @@
         var rpm = isNaN(bpm) ? '' : Math.min(row.mode==='half'?Math.round(bpm/2):bpm, CAP);
         var cue=(row.intervals||'').trim();
         if((row.drops||'').trim() && !dropsAreBoundaries(row))cue += (cue?'  |  ':'')+'drops '+row.drops.trim();
-        // Paste block B:J — Song | Artist | Runtime | Elapsed | RPM | Zone | RPE | Segment | Cue.
+        // s60-v87: the section's title and the song's summary go after the cues, for the
+        // workbook's Class Summary Print. One line each, no tabs or line breaks.
+        var secT=String(seg.title||'').replace(/\s+/g,' ').trim();
+        if(secT) cue += (cue?'  |  ':'')+'section '+secT;
+        var sumT=String(row.sum||'').replace(/\s+/g,' ').trim();
+        if(sumT) cue += (cue?'  |  ':'')+'summary '+sumT;
+        // Paste block B:J — Song | Artist | Runtime | Elapsed | RPM | Zone | RPE | Segment | Cue
+        // (cues, then "  |  drops …", "  |  section …", "  |  summary …").
         // Pointers (K) are yours and are never pasted over.
         var parts=t.split(' \u2014 ');
         var song=parts[0].trim();
@@ -2387,7 +2396,8 @@ var S60XLSX = (function () {
           '<td class="rpm-cell" id="rpm_'+si+'_'+ri+'">'+rpmFor(row)+'</td>'+
           '<td><select data-s="'+si+'" data-r="'+ri+'" data-f="pos">'+posOpts+'</select></td>'+
           '<td><textarea rows="1" data-s="'+si+'" data-r="'+ri+'" data-f="intervals">'+esc(row.intervals)+'</textarea>'+
-            '<select class="int-preset" data-ip="'+si+'_'+ri+'">'+buildDrillOpts()+'</select></td>'+
+            '<select class="int-preset" data-ip="'+si+'_'+ri+'">'+buildDrillOpts()+'</select>'+
+            '<textarea rows="1" class="sumtxt" data-s="'+si+'" data-r="'+ri+'" data-f="sum" placeholder="Song summary for the Class Summary Print (optional)" title="A sentence or two on what this song does. Export for Excel carries it to the workbook, where FormatPlaylistPrint prints it on the Class Summary Print. Left empty, the workbook makes one from the timed cues.">'+esc(row.sum||'')+'</textarea></td>'+
           (noTgt?'':
             '<td><textarea rows="1" data-s="'+si+'" data-r="'+ri+'" data-f="power">'+esc(row.power)+'</textarea></td>'+
             '<td><textarea rows="1" data-s="'+si+'" data-r="'+ri+'" data-f="hr">'+esc(row.hr)+'</textarea></td>')+

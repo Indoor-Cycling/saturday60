@@ -452,14 +452,19 @@
 
   /* s60-v77: the factory sheet is the six-block Saturday 60 of the printed class sheet
      (4 Nov 2026). "Reset to eight segments" adds the two recovery bridges below.
+     s60-v88: the Warm-Up, Hill Climb, Sprints and Finisher notes carry the class
+     defaults set 9 Dec 2026 (pickup on every chorus, the Z4-floor climb, Sprint
+     Pyramid or Short Sprints, a seated ladder opening the Finisher). Stock notes
+     refresh on load, so a sheet already saved picks them up; a section you have
+     renamed or rewritten keeps yours.
      Times are the slots in the ride; a ~ marks a window the music decides. */
   var DEFAULTS=[
     {id:'warmup',color:'var(--warm)',title:'WARM-UP — fixed clock',time:'0:00 – 10:00',
-     note:'Easy spin, wake the legs with a couple of pickups · RPE 2–3. 3 songs, 75–90 BPM ridden on the beat, all seated. Build Z1 → Z2 → Z3; accelerate on the choruses and finish on a lift.',
+     note:'Easy spin, wake the legs with a couple of pickups · RPE 2–3. 3 songs, 75–90 BPM ridden on the beat, all seated. Build Z1 → Z2 → Z3, one base per song; a seated pickup one zone up on every chorus, as long as the chorus, then back to the base.',
      rows:[
        {role:'warmup',song:'',ph:'e.g. High Hopes',bpm:'82',mode:'beat',pos:'Seat',intervals:'easy spin, find the beat; accelerate on the choruses',power:'Z1→Z2 · 101–149 W',hr:'< 126',drops:''},
        {role:'warmup',song:'',ph:'e.g. Hall of Fame',bpm:'85',mode:'beat',pos:'Seat',intervals:'2–3 × pickups on the choruses, base between',power:'Z2→Z3 · 111–180 W',hr:'110–137',drops:''},
-       {role:'warmup',song:'',ph:'e.g. Burn',bpm:'87',mode:'beat',pos:'Seat',intervals:'lifts on the choruses; finish high',power:'Z3→Z4 · 152–210 W',hr:'126–148',drops:''}
+       {role:'warmup',song:'',ph:'e.g. Burn',bpm:'87',mode:'beat',pos:'Seat',intervals:'a pickup on every chorus, base between',power:'Z3→Z4 · 152–210 W',hr:'126–148',drops:''}
      ]},
     {id:'seg1',color:'var(--seg1)',title:'ENDURANCE / TEMPO BUILD — half-time',time:'10:00 – ~20:00',
      note:'Steady, comfortably hard — settle into rhythm · RPE 4–5. 2–3 songs, 120–150 BPM ridden half-time (60–75 RPM): tempo verses, a gear on the pre-chorus, stand the choruses as steady standing climbs. End on a ladder up.',
@@ -469,23 +474,23 @@
        {role:'tempo',song:'',ph:'ladder up · e.g. Ex’s & Oh’s',bpm:'140',mode:'half',pos:'S-St',intervals:'stand the choruses; last chorus up a zone',power:'Z3→Z5 · 152–241 W',hr:'132–165',drops:''}
      ]},
     {id:'seg2',color:'var(--seg2)',title:'HILL CLIMB — block 2 · swaps weekly',time:'~20:00 – ~32:00',
-     note:'Heavy resistance, low cadence, watts climbing · RPE 6–7. 3 songs, 120–130 BPM ridden half-time (60–65 RPM). This week’s variant: Pyramid · Single Long Climb · Climb + Surge. A gear and a zone up on the choruses, stand the big drops; the top of the block can reach Z5.',
+     note:'Heavy resistance, low cadence, watts climbing · RPE 6–7. 3 songs, 120–130 BPM ridden half-time (60–65 RPM). Default: the Z4 floor. After an easy opening (the ~20 split, or the bridge) and a short Z3 step, hold Z4 or above to the end of the block: stand the choruses at Z4, one big Z5 block at the top (reach Z5 seated, then stand), then Z4 to the end, sitting and standing by turns. Or this week’s variant: Pyramid · Single Long Climb · Climb + Surge.',
      rows:[
-       {role:'climb',song:'',ph:'base climb · e.g. Believer',bpm:'125',mode:'half',pos:'S-St',intervals:'base climb; a gear and a zone up on each chorus',power:'Z3→Z4 · 152–210 W',hr:'132–159',drops:''},
-       {role:'climb',song:'',ph:'climb · e.g. Wake Me Up',bpm:'124',mode:'half',pos:'S-St',intervals:'climb the choruses; stand the drops',power:'Z3→Z4 · 152–210 W',hr:'137–162',drops:''},
-       {role:'climb',song:'',ph:'the top · e.g. A Sky Full of Stars',bpm:'125',mode:'half',pos:'S-St',intervals:'the top: stand the big drop',power:'Z4→Z5 · 182–241 W',hr:'148–170',drops:''}
+       {role:'climb',song:'',ph:'base climb · e.g. Believer',bpm:'125',mode:'half',pos:'S-St',intervals:'easy opening, a short Z3 step, then Z4; stand the choruses at Z4',power:'Z3→Z4 · 152–210 W',hr:'132–159',drops:''},
+       {role:'climb',song:'',ph:'climb · e.g. Wake Me Up',bpm:'124',mode:'half',pos:'S-St',intervals:'Z4, then one Z5 block from the build: seated first, stand the drops',power:'Z4→Z5 · 182–241 W',hr:'137–162',drops:''},
+       {role:'climb',song:'',ph:'the top · e.g. A Sky Full of Stars',bpm:'125',mode:'half',pos:'S-St',intervals:'Z5 through the top, then Z4 to the end, sitting and standing by turns',power:'Z4→Z5 · 182–241 W',hr:'148–170',drops:''}
      ]},
     {id:'seg3',color:'var(--seg3)',title:'SPRINTS — block 3 · swaps weekly',time:'~32:00 – ~42:00',
-     note:'Short max bursts — watts spike, then recover · RPE 8–9. 3 songs, 80–110 BPM ridden on the beat (cap 110), seated. Sprint Pyramid 0:15 · 0:30 · 0:45 · 0:30 · 0:15 on the choruses and drops, with at least equal easy spinning after each.',
+     note:'Short max bursts — watts spike, then recover · RPE 8–9. 3 songs, 80–110 BPM ridden on the beat (cap 110), seated. Default: Sprint Pyramid 0:15 · 0:30 · 0:45 · 0:30 · 0:15 on the choruses and drops. Or Short Sprints: nine, ~0:25 on each chorus, or the 8-bar cycle (tempo · Z6 sprint · 16 bars easy · Z5 sprint · 8 bars easy). At least equal easy spinning after each (up to 20% short to catch a chorus, drop or verse).',
      rows:[
        {role:'sprint',song:'',ph:'sprints 1–2 · e.g. Rolling in the Deep',bpm:'105',mode:'beat',pos:'Seat',intervals:'sprint 1 (0:15) and sprint 2 (0:30) on the choruses',power:'Z2→Z5 · 111–241 W',hr:'to 165',drops:''},
        {role:'sprint',song:'',ph:'sprints 3–4 · e.g. Higher Love',bpm:'104',mode:'beat',pos:'Seat',intervals:'sprint 3 (0:45) on the big drop, sprint 4 (0:30)',power:'Z2→Z5 · 111–241 W',hr:'to 170',drops:''},
        {role:'sprint',song:'',ph:'sprint 5 · e.g. Valerie',bpm:'106',mode:'beat',pos:'Seat',intervals:'sprint 5 (0:15) on the last chorus',power:'Z2→Z5 · 111–241 W',hr:'peak',drops:''}
      ]},
     {id:'seg4',color:'var(--seg4)',title:'MIXED TERRAIN FINISHER',time:'~42:00 – ~54:00',
-     note:'Rolling hills — climb and flat take turns, song by song · RPE 5–7. Climb songs 120–126 BPM ridden half-time; flat songs 75–110 BPM on the beat with seated surges. End on a fast flat: the last song rides flat on the beat, seated surge to the end.',
+     note:'Rolling hills — climb and flat take turns, song by song · RPE 5–7. Climb songs 120–126 BPM ridden half-time; flat songs 75–110 BPM on the beat with seated surges. Open on a seated ladder: Z3 → Z4 → Z5, then stand at Z5 to the end of the first song. End on a fast flat: the last song rides flat on the beat, seated surge to the end.',
      rows:[
-       {role:'climb',song:'',ph:'climb · e.g. Don’t Start Now',bpm:'124',mode:'half',pos:'S-St',intervals:'climb the choruses; stand the last one',power:'Z3→Z4 · 152–210 W',hr:'137–159',drops:''},
+       {role:'climb',song:'',ph:'climb · e.g. Don’t Start Now',bpm:'124',mode:'half',pos:'S-St',intervals:'seated ladder Z3 → Z4 → Z5, then stand at Z5 to the end',power:'Z3→Z5 · 152–241 W',hr:'137–159',drops:''},
        {role:'sprint',song:'',ph:'flat · e.g. Yeah!',bpm:'105',mode:'beat',pos:'Seat',intervals:'flat on the beat; seated surges on the choruses',power:'Z2→Z5 · 111–241 W',hr:'132–165',drops:''},
        {role:'climb',song:'',ph:'climb · e.g. Hey Brother',bpm:'125',mode:'half',pos:'S-St',intervals:'climb; STAND the final drop, finish high',power:'Z4→Z5 · 182–241 W',hr:'154–170',drops:''}
      ]},

@@ -38,6 +38,14 @@
     font-family:var(--mono);font-size:11px;text-align:center;color:var(--ink);background:transparent;}
   .rider:focus{outline:2px solid var(--warm);outline-offset:1px;}
   @media print{ .rider{border:none;padding:0;width:auto;background:none;color:inherit;} }
+  /* s60-v89: the class's workout name (its Spotify playlist name, also the MOWL workout name) */
+  .wname{display:flex;align-items:center;gap:8px;margin:2px 0 10px;}
+  .wname label{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+  .wname input{flex:1 1 auto;min-width:0;max-width:440px;border:1px solid var(--line);border-radius:7px;padding:6px 9px;
+    font-family:var(--sans);font-size:14px;font-weight:700;color:var(--ink);background:#fff;}
+  .wname input:focus{outline:2px solid var(--warm);outline-offset:1px;}
+  .wname input::placeholder{font-weight:400;font-style:italic;color:#a6adb8;}
+  @media print{ .wname input{border:none;padding:0;background:none;} .wname.empty{display:none;} }
   .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
   .toolbar button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;}
   .toolbar button.primary{background:var(--ink);color:#fff;border-color:var(--ink);}
@@ -256,6 +264,7 @@
 <body>
 <div class="page">
   <h1>THE SATURDAY 60 — MOWL-Style Build Sheet</h1>
+  <div class="wname" id="wnameRow"><label for="wnameIn">Workout name</label><input id="wnameIn" maxlength="60" autocomplete="off" placeholder="the class’s Spotify playlist name, e.g. December 12th Spin 60 mins" title="The class’s workout name: its Spotify playlist name, which is also the workout name in MOWL. Export for MOWL uses it, and a class code from Claude fills it in."></div>
   <p class="sub">Fill-in template · Keiser M3 · Rider: FTP <input class="rider" id="ftpIn" inputmode="numeric" value="200" title="Your functional threshold power. The zone table below recalculates itself from this."> W · Max HR <input class="rider" id="hrIn" inputmode="numeric" value="180" title="Your maximum heart rate. The zone table's heart-rate column recalculates itself from this."> bpm · RPM always beat-locked (1:1 or half-beat) · Universal cap 110 RPM · PLAYLIST FIRST — MUSIC LEADS<br>
   Type songs, BPMs and drop times; pick ride mode &amp; position from the dropdowns. RPM computes itself. Everything autosaves on this device.</p>
 
@@ -454,7 +463,8 @@
      (4 Nov 2026). "Reset to eight segments" adds the two recovery bridges below.
      s60-v88: the Warm-Up, Hill Climb, Sprints and Finisher notes carry the class
      defaults set 9 Dec 2026 (pickup on every chorus, the Z4-floor climb, Sprint
-     Pyramid or Short Sprints, a seated ladder opening the Finisher). Stock notes
+     Pyramid or Short Sprints, a seated ladder opening the Finisher). s60-v89: Short
+     Sprints are the default and the pyramid is called Pyramid Sprints. Stock notes
      refresh on load, so a sheet already saved picks them up; a section you have
      renamed or rewritten keeps yours.
      Times are the slots in the ride; a ~ marks a window the music decides. */
@@ -481,11 +491,11 @@
        {role:'climb',song:'',ph:'the top · e.g. A Sky Full of Stars',bpm:'125',mode:'half',pos:'S-St',intervals:'Z5 through the top, then Z4 to the end, sitting and standing by turns',power:'Z4→Z5 · 182–241 W',hr:'148–170',drops:''}
      ]},
     {id:'seg3',color:'var(--seg3)',title:'SPRINTS — block 3 · swaps weekly',time:'~32:00 – ~42:00',
-     note:'Short max bursts — watts spike, then recover · RPE 8–9. 3 songs, 80–110 BPM ridden on the beat (cap 110), seated. Default: Sprint Pyramid 0:15 · 0:30 · 0:45 · 0:30 · 0:15 on the choruses and drops. Or Short Sprints: nine, ~0:25 on each chorus, or the 8-bar cycle (tempo · Z6 sprint · 16 bars easy · Z5 sprint · 8 bars easy). At least equal easy spinning after each (up to 20% short to catch a chorus, drop or verse).',
+     note:'Short max bursts — watts spike, then recover · RPE 8–9. 3 songs, 80–110 BPM ridden on the beat (cap 110), seated. Default: Short Sprints — nine sprints: ~0:25 at Z5 on each chorus, or the 8-bar cycle (tempo · Z6 sprint · 16 bars easy · Z5 sprint · 8 bars easy). Or Pyramid Sprints: 0:15 · 0:30 · 0:45 · 0:30 · 0:15 on the choruses and drops. At least equal easy spinning after each (up to 20% short to catch a chorus, drop or verse).',
      rows:[
-       {role:'sprint',song:'',ph:'sprints 1–2 · e.g. Rolling in the Deep',bpm:'105',mode:'beat',pos:'Seat',intervals:'sprint 1 (0:15) and sprint 2 (0:30) on the choruses',power:'Z2→Z5 · 111–241 W',hr:'to 165',drops:''},
-       {role:'sprint',song:'',ph:'sprints 3–4 · e.g. Higher Love',bpm:'104',mode:'beat',pos:'Seat',intervals:'sprint 3 (0:45) on the big drop, sprint 4 (0:30)',power:'Z2→Z5 · 111–241 W',hr:'to 170',drops:''},
-       {role:'sprint',song:'',ph:'sprint 5 · e.g. Valerie',bpm:'106',mode:'beat',pos:'Seat',intervals:'sprint 5 (0:15) on the last chorus',power:'Z2→Z5 · 111–241 W',hr:'peak',drops:''}
+       {role:'sprint',song:'',ph:'chorus sprints · e.g. Rolling in the Deep',bpm:'105',mode:'beat',pos:'Seat',intervals:'chorus sprints: ~0:25 at Z5 on each chorus, easy between',power:'Z2→Z5 · 111–241 W',hr:'to 165',drops:''},
+       {role:'sprint',song:'',ph:'8-bar cycle · e.g. Higher Love',bpm:'104',mode:'beat',pos:'Seat',intervals:'8-bar cycle: tempo, Z6 sprint, 16 bars easy, Z5 sprint, 8 bars easy',power:'Z2→Z5 · 111–241 W',hr:'to 170',drops:''},
+       {role:'sprint',song:'',ph:'last sprints · e.g. Valerie',bpm:'106',mode:'beat',pos:'Seat',intervals:'8-bar cycle; the last sprint Z6 to the end',power:'Z2→Z5 · 111–241 W',hr:'peak',drops:''}
      ]},
     {id:'seg4',color:'var(--seg4)',title:'MIXED TERRAIN FINISHER',time:'~42:00 – ~54:00',
      note:'Rolling hills — climb and flat take turns, song by song · RPE 5–7. Climb songs 120–126 BPM ridden half-time; flat songs 75–110 BPM on the beat with seated surges. Open on a seated ladder: Z3 → Z4 → Z5, then stand at Z5 to the end of the first song. End on a fast flat: the last song rides flat on the beat, seated surge to the end.',
@@ -1194,7 +1204,7 @@
 
   bkBtn.addEventListener('click',function(){
     var payload={kind:'s60-sheet-backup', v:1, saved:new Date().toISOString(),
-                 drift:driftIn.value||'0', rider:{ftp:getFtp(),hr:getMaxHr()}, data:data, lib:lib, drills:drills, dgroups:DRILL_GROUPS};
+                 drift:driftIn.value||'0', rider:{ftp:getFtp(),hr:getMaxHr()}, wname:getWname(), data:data, lib:lib, drills:drills, dgroups:DRILL_GROUPS};
     try{
       var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
       var url=URL.createObjectURL(blob);
@@ -1238,6 +1248,7 @@
       });
       if(p.drift!==undefined){driftIn.value=String(p.drift); try{localStorage.setItem(DRIFTKEY,driftIn.value);}catch(e){}}
       if(p.rider) applyRider(p.rider);
+      setWname(typeof p.wname==='string'?p.wname:'');   // the name belongs to the class in the file
       if(Array.isArray(p.lib)){
         var have={}; lib.forEach(function(e){have[e.id]=true;});
         p.lib.forEach(function(e){ if(e&&e.id&&!have[e.id])lib.push(e); });
@@ -1260,7 +1271,7 @@
   });
 
   sendSheetBtn.addEventListener('click',function(){
-    var payload={v:1,kind:'s60sheet',t:Date.now(),drift:driftIn.value||'0',rider:{ftp:getFtp(),hr:getMaxHr()},data:data,lib:lib,drills:drills,dgroups:DRILL_GROUPS};
+    var payload={v:1,kind:'s60sheet',t:Date.now(),drift:driftIn.value||'0',rider:{ftp:getFtp(),hr:getMaxHr()},wname:getWname(),data:data,lib:lib,drills:drills,dgroups:DRILL_GROUPS};
     sheetCopy('S60B'+btoa(unescape(encodeURIComponent(JSON.stringify(payload)))));
   });
 
@@ -1472,7 +1483,25 @@
   });
   document.getElementById('mowlCancel').addEventListener('click',function(){mowlBack.classList.remove('open');});
   mowlBack.addEventListener('click',function(e){if(e.target===mowlBack)mowlBack.classList.remove('open');});
-  mowlName.addEventListener('input',function(){try{localStorage.setItem(MOWL_NAMEKEY,mowlName.value);}catch(e){}});
+  mowlName.addEventListener('input',function(){ setWname(mowlName.value, mowlName); });
+
+  /* ---- the workout name (s60-v89) ----
+     One name per class: its Spotify playlist name, which is also the workout name in
+     MOWL. The box under the title and the Export for MOWL panel share one stored value,
+     so typing in either changes both. A class code and a sheet backup carry it, and a
+     reset clears it. On paper it prints as plain text, and not at all when empty. */
+  var wnameIn=document.getElementById('wnameIn'), wnameRow=document.getElementById('wnameRow');
+  function getWname(){ var v=null; try{ v=localStorage.getItem(MOWL_NAMEKEY); }catch(e){} return v||''; }
+  function setWname(v, from){
+    v=String(v||'');
+    try{ if(v) localStorage.setItem(MOWL_NAMEKEY,v); else localStorage.removeItem(MOWL_NAMEKEY); }catch(e){}
+    if(from!==wnameIn) wnameIn.value=v;
+    if(from!==mowlName) mowlName.value=v||mwDefaultName();
+    wnameRow.classList.toggle('empty', !v.trim());
+  }
+  wnameIn.value=getWname();
+  wnameRow.classList.toggle('empty', !wnameIn.value.trim());
+  wnameIn.addEventListener('input',function(){ setWname(wnameIn.value, wnameIn); });
   mowlGo.addEventListener('click',function(){
     var b=mowlBuild(); if(!b.songs.length||b.errors){mowlRender();return;}
     var name=(mowlName.value||'').trim()||mwDefaultName();
@@ -1546,6 +1575,9 @@
     });
     if(p.drift!==undefined){driftIn.value=String(p.drift); try{localStorage.setItem(DRIFTKEY,driftIn.value);}catch(e){}}
       if(p.rider) applyRider(p.rider);
+    // s60-v89: a class code names its workout; a code without one (older codes) clears
+    // the box rather than leave the last class's name on this one
+    setWname(typeof p.wname==='string'?p.wname:'');
     if(Array.isArray(p.lib)){
       var have={}; lib.forEach(function(e){have[e.id]=true;});
       p.lib.forEach(function(e){ if(e&&e.id&&!have[e.id])lib.push(e); });
@@ -2999,12 +3031,12 @@ var S60XLSX = (function () {
 
   document.getElementById('resetBtn').addEventListener('click',function(){
     if(confirm('Reset the whole sheet to the six-block Build Sheet (Warm-Up, Endurance / Tempo, Hill Climb, Sprints, Finisher, Cool-Down)? Your typed songs and drops will be lost.')){
-      data=deep(DEFAULTS); save(); render(); updateSums();
+      data=deep(DEFAULTS); setWname(''); save(); render(); updateSums();
     }
   });
   document.getElementById('reset8Btn').addEventListener('click',function(){
     if(confirm('Reset the whole sheet to the eight-segment Build Sheet: the six blocks plus a recovery bridge after Endurance / Tempo and after the Hill Climb? Your typed songs and drops will be lost.')){
-      data=eightSheet(); save(); render(); updateSums();
+      data=eightSheet(); setWname(''); save(); render(); updateSums();
     }
   });
   document.getElementById('clearSongsBtn').addEventListener('click',function(){

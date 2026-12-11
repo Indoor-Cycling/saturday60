@@ -109,7 +109,7 @@
 <p class="nav"><a href="index.html">‹ Saturday 60</a></p>
 <h1>THE SATURDAY 60 — System Manual</h1>
 <p class="sub">The Song BPM Selector, the MOWL-Style Build Sheet, the Drops Library Editor, the Spin Class Pro
-workbook, the 5-Minute FTP Test, RPE + Watts cards and TSS Planner, and the Spotify → Exportify → MOWL pipeline · rev. 64 · December 2026<br>
+workbook, the 5-Minute FTP Test, RPE + Watts cards and TSS Planner, and the Spotify → Exportify → MOWL pipeline · rev. 65 · December 2026<br>
 The three HTML tools now run as one installed web app at <span class="url">https://indoor-cycling.github.io/saturday60/</span></p>
 
 <div class="bar" id="contents">CONTENTS</div>
@@ -225,7 +225,7 @@ cool-down — hold clean clock time.</p>
   <tr><td class="k">Drops Library Editor</td><td>Standalone. Opens a drops .json to view or edit outside the two tools: times in m:ss, drills alongside, merge two libraries, save back out, and <b>Export CSV</b> for a printable copy.<span class="new">REV 21</span></td></tr>
   <tr><td class="k">Spin Class Pro workbook</td><td>Excel backup and visuals: My Playlist + Intervals → Charts (segment pie, cadence bands, peak Zone and peak RPE per song), a two-sided fold-up Playlist Print, a Cue Print that folds into a booklet at 5 panels or more, and a Class Summary Print — the songs by section, each with its title, artist, length and a short summary of its intervals.<span class="new">REV 63</span></td></tr>
   <tr><td class="k">Weekly Workflow</td><td>The one-page checklist of the six phases — in the hub’s <b>Documents</b> group, readable in the app with a link back, plus a print-ready PDF that opens in its own window.<span class="new">REV 21</span></td></tr>
-  <tr><td class="k">How to Ask Claude for a Class<span class="new">REV 54</span></td><td>Three printable pages on requesting a class from Claude: the five ways to start one (you send the songs, Claude picks, fill in the rest, remap a class, copy a MOWL workout from screenshots), the two things to always say (the date, and six blocks or eight segments), every dial with its default (TSS, texture, length, cool-down, era, genre, theme, song source, must / must-not, song count, climb and sprint variants, Finisher, bridges, what comes back), changing a built class, what Claude needs, one-off versus “from now on”, and sample requests. In the hub’s <b>Documents</b> group with a print-ready PDF. The rulebook in the Saturday 60 Project wins wherever the two differ. Since s60-v88 (10 Dec 2026) its defaults are the climb that holds Z4 or above, the Sprint Pyramid with Short Sprints as the alternative, a pickup on every warm-up chorus, a seated ladder opening the Finisher, and rests that may run up to 20% short to catch the music.<span class="new">REV 64</span></td></tr>
+  <tr><td class="k">How to Ask Claude for a Class<span class="new">REV 54</span></td><td>Three printable pages on requesting a class from Claude: the five ways to start one (you send the songs, Claude picks, fill in the rest, remap a class, copy a MOWL workout from screenshots), the two things to always say (the date, and six blocks or eight segments), every dial with its default (TSS, texture, length, cool-down, era, genre, theme, song source, must / must-not, song count, climb and sprint variants, Finisher, bridges, what comes back), changing a built class, what Claude needs, one-off versus “from now on”, and sample requests. In the hub’s <b>Documents</b> group with a print-ready PDF. The rulebook in the Saturday 60 Project wins wherever the two differ. Since s60-v88 (10 Dec 2026) its defaults are the climb that holds Z4 or above, a pickup on every warm-up chorus, a seated ladder opening the Finisher, and rests that may run up to 20% short to catch the music.<span class="new">REV 64</span> Since s60-v89 (11 Dec 2026) the two sprint sets are named <b>Short Sprints</b> — the default — and <b>Pyramid Sprints</b>.<span class="new">REV 65</span></td></tr>
   <tr><td class="k">Getting Started<span class="new">REV 37</span></td><td>A one-page sheet for handing the app to another instructor: the address, how to install it on a phone or a computer, what the three tools do, and the half-dozen things worth knowing on day one — chiefly that their data is local to their own device and starts empty. In the hub’s <b>Documents</b> group, with a print-ready PDF and a <b>Copy the link to share</b> button that puts the app’s address on the clipboard, ready to paste into a message. There is nothing to package or download: the web address <i>is</i> the app.</td></tr>
   <tr><td class="k">System Manual<span class="new">REV 25</span></td><td>This document, in the hub’s <b>Documents</b> group — readable in the app, stored for offline use, with a link back and a print-ready PDF beside it. The repository holds both the HTML and the PDF; change the HTML and re-render the PDF from it so the pair never disagree.</td></tr>
   <tr><td class="k">External tools</td><td>Spotify, Exportify, Chosic Playlist Analyzer, Spotlistr, MOWL Session Designer and MOWL's workout import page, Musixmatch / YouTube heatmap.</td></tr>
@@ -340,6 +340,7 @@ named custom section; each header's × removes one; either reset restores a fact
 survive it.</p>
 
 <table>
+  <tr><td class="k">Workout name<span class="new">REV 65</span></td><td>The box under the title (s60-v89) holds the class’s workout name: its Spotify playlist name, which is also the workout name in MOWL — “December 12th Spin 60 mins”. It is the same box as <b>Workout name in MOWL</b> in Export for MOWL: type in either and both change, and the MOWL file is named after it. A class code from Claude fills it in; Backup, Restore and Send → Build Sheet carry it; a code made before s60-v89 clears it, so last week’s name never sits on this week’s class; Reset to six blocks or eight segments clears it. It prints as plain text, and not at all when empty.</td></tr>
   <tr><td class="k">Renaming a section<span class="new">REV 26</span></td><td>The title in a coloured header is a field. Click it and type; the songs in that section do not move. The working note underneath is editable the same way. Both print as plain text — no boxes, no outlines.</td></tr>
   <tr><td class="k">Switching two sections<span class="new">REV 26</span></td><td>The <b>⇄</b> menu in a header trades that section's whole identity — title, note and colour — with another section's. Every song stays exactly where it sits. This is the opposite of ▲▼ and the position dropdown, which move a section <i>with</i> its songs; use ⇄ when the music is right and the label is wrong.</td></tr>
   <tr><td class="k">What stays put<span class="new">REV 26</span></td><td>Clock windows (“10:00 – ~24:00”) describe the slot in the ride, not the block, so they never move with a title. Neither do the per-row role tags that <b>Import ← Selector</b> matches on — a renamed section still takes the same kind of song, because the roles belong to the rows.</td></tr>
@@ -755,7 +756,7 @@ address bar. Offline, nothing is counted.</p>
 
 <p class="foot">
 Quick values: crossfade 10 s · drift 0.43 s/song · RPM cap 110 · FTP and Max HR yours to set (a new device starts at 200 W and 180) · TSS ~75–85 · bar = 240 ÷ BPM ·
-current app version s60-v88.<br>
+current app version s60-v89.<br>
 The app: <span class="url">https://indoor-cycling.github.io/saturday60/</span> — index.html · selector.html ·
 buildsheet.html · drops.html · TSS_Planner.html · Saturday60_WeeklyWorkflow.html and .pdf · Saturday60_SystemManual.html and .pdf · Saturday60_HowToRequestAClass.html and .pdf · Saturday60_GettingStarted.html and .pdf · FTP_5min_Test.html · RPE_Watts_Card_Editable.html · RPE_Watts_Card_YMCA_Editable.html · app.js · site.js · sw.js ·
 manifest.webmanifest · icons/ · README.md.
@@ -967,6 +968,7 @@ once the app is installed. The TSS Planner keeps its own FTP box, saved on the d
   <div class="ie">Visitor counter (GoatCounter) <span class="ip"><a href="#privacy">28</a></span></div>
   <div class="ia">W</div>
   <div class="ie">Weekly Workflow <span class="ip"><a href="#s1">2</a></span></div>
+  <div class="ie">Workout name (Build Sheet) <span class="ip"><a href="#structure">7</a></span></div>
   <div class="ia">Z</div>
   <div class="ie">Zone and RPE, in the workbook <span class="ip"><a href="#getting-the-ride-in">18</a></span></div>
   <div class="ie">Zone table <span class="ip"><a href="#s0">2</a>, <a href="#ftp-and-max-hr">8</a></span></div>
